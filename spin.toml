@@ -1,0 +1,21 @@
+#:schema https://schemas.spinframework.dev/spin/manifest-v2/latest.json
+
+spin_manifest_version = 2
+
+[application]
+name = "expect-continue"
+version = "0.1.0"
+authors = ["Kevin Ege"]
+description = "Reports whether Expect: 100-continue survives the path to the app"
+targets = ["akamai-functions"]
+
+[[trigger.http]]
+route = "/..."
+component = "expect-continue"
+
+[component.expect-continue]
+source = "target/wasm32-wasip2/release/expect_continue.wasm"
+allowed_outbound_hosts = []
+[component.expect-continue.build]
+command = "cargo build --target wasm32-wasip2 --release"
+watch = ["src/**/*.rs", "Cargo.toml"]

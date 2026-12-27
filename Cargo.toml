@@ -1,0 +1,18 @@
+[package]
+name = "expect-continue"
+authors = ["Kevin Ege"]
+description = "Reports whether Expect: 100-continue survives the path to the app"
+version = "0.1.0"
+rust-version = "1.93"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1"
+futures = "0.3"
+serde_json = "1"
+spin-sdk = "6.0.0"
+
+[workspace]
